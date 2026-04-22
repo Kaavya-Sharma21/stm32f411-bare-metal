@@ -1,0 +1,5 @@
+PC13 - LED
+GPIOC - AHB1 (0x40020800)
+RCC periph clock enable for GPIOC - RCC_AHB1ENR (0x40023830) bit 2 set for enable 
+GPIOC_MODER (0x40020800) bit 26 and 27 for pin 13 , 26 set for output. 
+GPIOC_ODR (0x40020814) 13th bit for pin 13 

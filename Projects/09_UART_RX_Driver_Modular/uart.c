@@ -1,0 +1,64 @@
+#include <stdint.h>
+#include <stm32f411xe.h>
+
+#define USART1EN            (1U << 4)
+#define GPIOAEN             (1U << 0)
+#define TX_EN               (1U << 3)
+#define RX_EN               (1U << 2)
+#define USART_EN            (1U << 13)
+#define SR_TXE              (1U << 7)
+#define SR_RXNE             (1U << 5)
+
+#define UART1TX_PIN         9
+#define UART1RX_PIN         10
+
+#define PERIPH_CLK          16000000
+#define BAUDRATE            9600
+
+static uint16_t compute_Baudrate(uint32_t periph_clk , uint32_t baudrate);
+void transmit_data(int data);
+void uart_init(void);
+char receive_data(void);
+
+
+void uart_init(void){
+    //Enable clock
+    RCC -> APB2ENR |= USART1EN ;
+    RCC -> AHB1ENR |= GPIOAEN ;
+
+    //GPIO Setup for TX pin
+    GPIOA -> MODER &= ~(1U << (UART1TX_PIN * 2));
+    GPIOA -> MODER |= (2U << (UART1TX_PIN * 2));
+    GPIOA -> AFR[1] |= (7U << 4);
+
+    //GPIO Setup for RX pin
+    GPIOA -> MODER &= ~(1U << (UART1RX_PIN * 2));
+    GPIOA -> MODER |= (2U << (UART1RX_PIN * 2));
+    GPIOA -> AFR[1] |= (7U << 8);
+
+    //UART Configuration
+    USART1 -> BRR = compute_Baudrate(PERIPH_CLK , BAUDRATE);
+    USART1 -> CR1 |= TX_EN;
+    USART1 -> CR1 |= RX_EN;
+    USART1 -> CR1 |= USART_EN;
+
+}
+
+static uint16_t compute_Baudrate(uint32_t periph_clk , uint32_t baudrate){
+    return ((periph_clk + (baudrate/2))/baudrate);
+}
+
+void transmit_data(int data){
+    while(!(USART1 -> SR & SR_TXE)){
+
+    }
+    USART1 -> DR = (data & 0xff);
+
+}
+
+char receive_data(void){
+    while(!(USART1 -> SR & SR_RXNE)){
+
+    }
+    return USART1 -> DR;
+}

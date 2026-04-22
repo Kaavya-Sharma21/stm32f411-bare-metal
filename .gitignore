@@ -1,0 +1,23 @@
+# Claude Code
+.claude/
+
+# Build artifacts
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.d
+build/
+
+# Editor & IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,28 @@
+PC13 - LED
+
+GPIOA_BASE - (0x40020000)
+GPIOC - AHB1 (0x40020800)
+TIM2_BASE - (0x40000000)
+
+RCC periph clock enable for GPIOA - RCC_AHB1ENR (0x40023800 + 0X30 ) bit 0 set for enable
+RCC periph clock enable for TIM2 - RCC_APB1ENR (0x40023800 + 0x40) bit 0 set to enable enable
+
+TIM2_CR1 - (0x40000000) set bit 0 to enable
+TIM2_SR - (0x40000000  + 0x10)
+TIM2_PSC - (0x40000000 + 0x28)
+TIM2_ARR - (0x40000000 + 0x2C)
+TIM2_CNT - (0x40000000 + 0x24)
+TIM2_CCMR1 -(0x40000000 + 0x18)
+TIM2_CCER -(0x40000000 + 0x20)
+TIM2_CCR1 -(0x40000000 + 0x34)
+
+
+NVIC_TIM2 - (0x000000B0) position 28
+NVIC_ISER0 -(0xE000E100)
+TIM2_DIER   (0x40000000 + 0x0C) 
+
+GPIOA_MODER (0x40020000) bit 0 and 1 for pin 0 , 1 set for alternate function.
+GPIOA_AFRL - (0x40020000 + 0x20) 0001 for AF1
+GPIOC_ODR (0x40020814) 13th bit for pin 13
+
+1   2   4   8   16  32  64  128 

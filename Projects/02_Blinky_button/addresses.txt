@@ -1,0 +1,40 @@
+PC13 - LED
+PA0 - KEY
+
+GPIOC - AHB1 (0x40020800)
+GPIOA - AHB1 (0x40020000)
+SYSCFG - SYSCFG (0x40013800)
+
+
+RCC periph clock enable for GPIOC - RCC_AHB1ENR (0x40023830) bit 2 set for enable
+RCC periph clock enable for GPIOA - RCC_AHB1ENR (0x40023830) bit 0 set for enable
+RCC periph clock enable for SYSCFG - RCC_APB2ENR (0x40023844) bit 14 set to enable
+
+GPIOC_MODER (0x40020800) bit 26 and 27 for pin 13 , bit 26 set for output.
+GPIOA_MODER (0x40020000) bit 0 and 1 for pin 0 , clear bit 0 and 1 for input.
+
+GPIOA_PUPD (0x4002000C) bit 0 and 1 for pin 0 , set bit 0 for pullup 
+
+GPIOC_ODR (0x40020814) 13th bit for pin 13
+
+SYSCFG_EXTICR1 (0x40013808) and &= ~(0xF<<0) for pin 0
+EXTI - (0x40013C00)
+EXTI_IMR (0x40013C00) set bit 0 for line 0
+EXTI_FTSR (0x40013C0C) set bit 0 for line 0
+EXTI_PR (0x40013C14)
+NVIC_ISER0 (0xE000E100) set bit 6 to enable  
+
+
+GPIOA -AHB1 (0x40020000 )
+GPIOC -AHB1 (0x40020800 )
+
+GPIOC - RCC_AHB1ENR (0x40023800+ 0x30) Bit 2 
+GPIOA - RCC_AHB1ENR (0x40023800+ 0x30) Bit 0
+GPIOC_MODER (0x40020800)bit 26 and 27 ,pin13 ,set bit 26 to get output
+GPIOA_MODER (0x40020000)bit 0 and 1,pin 0,both 0 and 1 clear
+
+GPIOC_ODR (0x40020800+0x14)13th bit for pin 13
+
+GPIOA_PUPD (0x40020800+)
+
+1   2   4   8   16  
